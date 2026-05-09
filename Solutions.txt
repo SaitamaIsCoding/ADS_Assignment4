@@ -1,0 +1,74 @@
+============================================================
+ADS Assignment 4 – Graphs: Theoretical Solutions
+============================================================
+
+------------------------------------------------------------
+Task 1: Depth First Search (DFS) Trace
+------------------------------------------------------------
+Source Node: A
+Adjacency Lists: 
+A: C, B, D | B: A, C, E, G | C: A, B, D | D: C, A 
+E: G, F, B | F: G, E       | G: F, B
+
+Detailed Trace (Following Sedgewick & Wayne methodology):
+1.  Visit A: Mark A. Neighbors to check: [C, B, D].
+2.  Move A -> C: Mark C. Neighbors of C: [A (visited), B, D].
+3.  Move C -> B: Mark B. Neighbors of B: [A (visited), C (visited), E, G].
+4.  Move B -> E: Mark E. Neighbors of E: [G, F, B (visited)].
+5.  Move E -> G: Mark G. Neighbors of G: [F, B (visited)].
+6.  Move G -> F: Mark F. Neighbors of F: [G (visited), E (visited)].
+7.  Backtrack F -> G: No unvisited neighbors.
+8.  Backtrack G -> E -> B: No unvisited neighbors.
+9.  Backtrack B -> C: Found unvisited neighbor D.
+10. Move C -> D: Mark D. Neighbors of D: [C (visited), A (visited)].
+11. Backtrack D -> C -> A: All nodes visited.
+
+Order of visitation: A, C, B, E, G, F, D
+
+------------------------------------------------------------
+Task 2: Breadth First Search (BFS) Trace
+------------------------------------------------------------
+Source Node: A
+Queue methodology (Referencing Sedgewick & Wayne, p. 539):
+
+Step-by-step Queue processing:
+1. Initialize: Queue = [A], Marked = {A}
+2. Dequeue A: Check neighbors [C, B, D].
+   - Add C, B, D to Queue. Marked = {A, C, B, D}
+   Queue = [C, B, D]
+3. Dequeue C: Neighbors [A, B, D] are all already marked.
+   Queue = [B, D]
+4. Dequeue B: Neighbors [A, C] marked. Neighbors [E, G] are new.
+   - Add E, G to Queue. Marked = {A, C, B, D, E, G}
+   Queue = [D, E, G]
+5. Dequeue D: Neighbors [C, A] already marked.
+   Queue = [E, G]
+6. Dequeue E: Neighbor [G] marked. Neighbor [F] is new. Neighbor [B] marked.
+   - Add F to Queue. Marked = {A, C, B, D, E, G, F}
+   Queue = [G, F]
+7. Dequeue G: Neighbors [F, B] already marked.
+   Queue = [F]
+8. Dequeue F: Neighbors [G, E] already marked.
+   Queue = [] (Empty)
+
+Order of visitation: A, C, B, D, E, G, F
+
+------------------------------------------------------------
+Task 4: Shortest Path - Scottish Road Network
+------------------------------------------------------------
+Target: Shortest path from Edinburgh to Dundee
+
+Analysis of available routes:
+1. Edinburgh -> Perth -> Dundee
+   Weight: 100 + 60 = 160
+
+2. Edinburgh -> Stirling -> Perth -> Dundee
+   Weight: 50 + 40 + 60 = 150  <-- (SHORTEST)
+
+3. Edinburgh -> Glasgow -> Stirling -> Perth -> Dundee
+   Weight: 70 + 50 + 40 + 60 = 220
+
+Result:
+- The shortest path is: Edinburgh -> Stirling -> Perth -> Dundee
+- Total distance: 150
+============================================================
